@@ -121,22 +121,28 @@
           <!-- INNER BOX (Box #2: Beveled Gold-Trimmed 16:9 Transparent Camera Cutout) -->
           <div class="relative w-full aspect-video rounded-xl border-[2.5px] border-gold-bright/90 bg-transparent shadow-[inset_0_0_0_2px_rgba(39,41,46,0.95),0_0_0_2px_rgba(20,21,24,0.85)] overflow-hidden">
 
+            <!-- Embedded Browser Source Iframe (Autoplay-Enabled) -->
+            <iframe
+              id="leftCamFrame"
+              class="hidden absolute inset-0 w-full h-full border-0 bg-transparent"
+              allow="autoplay *; camera *; microphone *; fullscreen *; display-capture *"
+              allowtransparency="true"
+            ></iframe>
+
             <!-- Inner Micro Corner Reticles -->
-            <div class="pointer-events-none absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-gray-300/75 rounded-tl-sm"></div>
-            <div class="pointer-events-none absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-gray-300/75 rounded-tr-sm"></div>
-            <div class="pointer-events-none absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-gray-300/75 rounded-bl-sm"></div>
-            <div class="pointer-events-none absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-gray-300/75 rounded-br-sm"></div>
+            <div class="pointer-events-none absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-gray-300/75 rounded-tl-sm z-10"></div>
+            <div class="pointer-events-none absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-gray-300/75 rounded-tr-sm z-10"></div>
+            <div class="pointer-events-none absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-gray-300/75 rounded-bl-sm z-10"></div>
+            <div class="pointer-events-none absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-gray-300/75 rounded-br-sm z-10"></div>
           </div>
         </div>
 
-        <!-- LEFT LOWER-THIRD NAMEPLATE -->
+        <!-- LEFT LOWER-THIRD NAMEPLATE (Blank default to prevent refresh flash) -->
         <div class="w-[95%] -mt-4 z-10">
           <div class="p-[1.5px] gold-foil-gradient clip-nameplate shadow-2xl">
             <div class="nameplate-bg clip-nameplate px-8 py-3.5 flex items-center justify-between gap-4 border-t border-gray-500/30">
               <div class="w-1.5 h-9 rounded-full gold-foil-gradient shrink-0"></div>
-              <h2 class="w-full text-center font-display font-bold text-2xl xl:text-3xl tracking-[0.14em] uppercase text-white leading-none truncate">
-                POPTARTS
-              </h2>
+              <h2 id="leftCasterName" class="w-full min-h-[1.875rem] xl:min-h-[2.25rem] flex items-center justify-center text-center font-display font-bold text-2xl xl:text-3xl tracking-[0.14em] uppercase text-white leading-none truncate"></h2>
               <div class="w-1.5 h-9 rounded-full gold-foil-gradient shrink-0"></div>
             </div>
           </div>
@@ -160,22 +166,28 @@
           <!-- INNER BOX (Box #2: Beveled Gold-Trimmed 16:9 Transparent Camera Cutout) -->
           <div class="relative w-full aspect-video rounded-xl border-[2.5px] border-gold-bright/90 bg-transparent shadow-[inset_0_0_0_2px_rgba(39,41,46,0.95),0_0_0_2px_rgba(20,21,24,0.85)] overflow-hidden">
 
+            <!-- Embedded Browser Source Iframe (Autoplay-Enabled) -->
+            <iframe
+              id="rightCamFrame"
+              class="hidden absolute inset-0 w-full h-full border-0 bg-transparent"
+              allow="autoplay *; camera *; microphone *; fullscreen *; display-capture *"
+              allowtransparency="true"
+            ></iframe>
+
             <!-- Inner Micro Corner Reticles -->
-            <div class="pointer-events-none absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-gray-300/75 rounded-tl-sm"></div>
-            <div class="pointer-events-none absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-gray-300/75 rounded-tr-sm"></div>
-            <div class="pointer-events-none absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-gray-300/75 rounded-bl-sm"></div>
-            <div class="pointer-events-none absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-gray-300/75 rounded-br-sm"></div>
+            <div class="pointer-events-none absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-gray-300/75 rounded-tl-sm z-10"></div>
+            <div class="pointer-events-none absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-gray-300/75 rounded-tr-sm z-10"></div>
+            <div class="pointer-events-none absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-gray-300/75 rounded-bl-sm z-10"></div>
+            <div class="pointer-events-none absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-gray-300/75 rounded-br-sm z-10"></div>
           </div>
         </div>
 
-        <!-- RIGHT LOWER-THIRD NAMEPLATE -->
+        <!-- RIGHT LOWER-THIRD NAMEPLATE (Blank default to prevent refresh flash) -->
         <div class="w-[95%] -mt-4 z-10">
           <div class="p-[1.5px] gold-foil-gradient clip-nameplate shadow-2xl">
             <div class="nameplate-bg clip-nameplate px-8 py-3.5 flex items-center justify-between gap-4 border-t border-gray-500/30">
               <div class="w-1.5 h-9 rounded-full gold-foil-gradient shrink-0"></div>
-              <h2 class="w-full text-center font-display font-bold text-2xl xl:text-3xl tracking-[0.14em] uppercase text-white leading-none truncate">
-                STRIKER
-              </h2>
+              <h2 id="rightCasterName" class="w-full min-h-[1.875rem] xl:min-h-[2.25rem] flex items-center justify-center text-center font-display font-bold text-2xl xl:text-3xl tracking-[0.14em] uppercase text-white leading-none truncate"></h2>
               <div class="w-1.5 h-9 rounded-full gold-foil-gradient shrink-0"></div>
             </div>
           </div>
@@ -184,5 +196,141 @@
 
     </div>
   </main>
+
+  <!-- ===================================================================== -->
+  <!-- GOOGLE SHEETS LIVE SYNC SCRIPT (CASTERS TAB + INSTANT AUTOPLAY)       -->
+  <!-- ===================================================================== -->
+  <script>
+    const SHEET_ID = '1jO-rzUmCeklTLTV9w_uHkZH0C5oxV9Hc-7jtNFWj2Eo';
+    const SHEET_NAME = 'Casters';
+    const POLL_INTERVAL_MS = 15000; // Refresh every 15 seconds
+
+    // Optional URL query parameter overrides for row selection (1-indexed data rows)
+    const urlParams = new URLSearchParams(window.location.search);
+    const leftIdx = urlParams.get('leftRow') ? Math.max(0, parseInt(urlParams.get('leftRow'), 10) - 1) : 0;
+    const rightIdx = urlParams.get('rightRow') ? Math.max(0, parseInt(urlParams.get('rightRow'), 10) - 1) : 1;
+
+    let currentLeftUrl = '';
+    let currentRightUrl = '';
+
+    // Automatically append VDO.Ninja autoplay & cleanoutput params so no play button appears
+    function enhanceAutoplayUrl(rawUrl) {
+      if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) return '';
+      try {
+        const parsedUrl = new URL(rawUrl);
+        if (parsedUrl.hostname.includes('vdo.ninja')) {
+          if (!parsedUrl.searchParams.has('autoplay')) {
+            parsedUrl.searchParams.set('autoplay', '1');
+          }
+          if (!parsedUrl.searchParams.has('cleanoutput')) {
+            parsedUrl.searchParams.set('cleanoutput', '1');
+          }
+          if (!parsedUrl.searchParams.has('autostart')) {
+            parsedUrl.searchParams.set('autostart', '1');
+          }
+        }
+        return parsedUrl.toString();
+      } catch (_) {
+        return rawUrl;
+      }
+    }
+
+    // RFC-compliant CSV parser handling quoted fields & commas
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const nextChar = text[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') {
+            cell += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === ',' && !inQuotes) {
+          row.push(cell.trim());
+          cell = '';
+        } else if ((char === '\r' || char === '\n') && !inQuotes) {
+          if (char === '\r' && nextChar === '\n') i++;
+          row.push(cell.trim());
+          rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += char;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function applyCasterSlot(side, data) {
+      const iframe = document.getElementById(`${side}CamFrame`);
+      const nameEl = document.getElementById(`${side}CasterName`);
+
+      const cleanName = data && data.name ? data.name.trim() : '';
+      const finalUrl = enhanceAutoplayUrl(data && data.url ? data.url.trim() : '');
+
+      if (nameEl.textContent.trim() !== cleanName) {
+        nameEl.textContent = cleanName;
+      }
+
+      const prevUrl = side === 'left' ? currentLeftUrl : currentRightUrl;
+      if (finalUrl !== prevUrl) {
+        if (side === 'left') currentLeftUrl = finalUrl;
+        else currentRightUrl = finalUrl;
+
+        if (finalUrl) {
+          iframe.src = finalUrl;
+          iframe.classList.remove('hidden');
+        } else {
+          iframe.removeAttribute('src');
+          iframe.classList.add('hidden');
+        }
+      }
+    }
+
+    async function syncCastersSheet() {
+      try {
+        const endpoint = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}&_=${Date.now()}`;
+        const res = await fetch(endpoint);
+        if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${SHEET_NAME} sheet`);
+
+        const csvText = await res.text();
+        const parsed = parseCSV(csvText);
+
+        // Expect Row 1 headers: A1 = "Caster Name", C1 = "Browser Source URL"
+        const headers = (parsed[0] || []).map(h => h.toLowerCase());
+        const nameCol = headers.findIndex(h => h.includes('caster') || h.includes('name'));
+        const urlCol = headers.findIndex(h => h.includes('browser') || h.includes('source') || h.includes('url'));
+
+        const cNameIdx = nameCol >= 0 ? nameCol : 0; // Column A
+        const cUrlIdx = urlCol >= 0 ? urlCol : 2;   // Column C
+
+        const casterRows = parsed.slice(1).map(r => ({
+          name: r[cNameIdx] || '',
+          url: r[cUrlIdx] || ''
+        }));
+
+        applyCasterSlot('left', casterRows[leftIdx]);
+        applyCasterSlot('right', casterRows[rightIdx]);
+      } catch (err) {
+        console.warn('Casters sheet sync error:', err);
+      }
+    }
+
+    // Initial load + periodic polling every 15s
+    syncCastersSheet();
+    setInterval(syncCastersSheet, POLL_INTERVAL_MS);
+  </script>
 </body>
 </html>
