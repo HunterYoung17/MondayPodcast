@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clutch Competitor Series - Award Show</title>
+    <title>Clutch Competitor Series - Season 6 Award Show</title>
     <style>
         :root {
             --bg-color: #121212;
@@ -293,55 +293,74 @@
     <div id="counter"></div>
 
     <script>
-        // --- 1. DEFINE LEAGUES AND CHAMPIONSHIP DATA ---
+        // --- 1. DEFINE LEAGUES AND CHAMPIONSHIP DATA (SEASON 6) ---
         const leaguesInfo = [
             { 
                 id: "CCS", name: "CCS", color: "#FFD700", logoFolder: "CCSLogos", logoFile: "CCS.png",
                 champions: {
-                    teamName: "Nepal Ninjas",
-                    teamLogo: "CCSLogos/ninjas.png",
-                    teamColor: "#1a1a1a",
-                    roster: "Cye, Souls, Oofy",
-                    mvpName: "Cye",
-                    mvpStats: [{label: "Score", value: "2649"}, {label: "Goals", value: "5"}, {label: "Assists", value: "3"}, {label: "Saves", value: "6"}]
+                    teamName: "Seattle Stars",
+                    teamLogo: "CCSLogos/stars.png",
+                    teamColor: "#6A0DAD",
+                    roster: "Ale, Guardog, Rac1n",
+                    mvpName: "Rac1n",
+                    mvpStats: [
+                        {label: "Score", value: "2496"},
+                        {label: "Goals", value: "6"},
+                        {label: "Assists", value: "4"},
+                        {label: "Saves", value: "11"}
+                    ]
                 }
             }, 
             { 
                 id: "CPL", name: "CPL", color: "#FFA500", logoFolder: "CPLLogos", logoFile: "CPL.png",
                 champions: {
-                    teamName: "Copper Canyon Coyotes",
-                    teamLogo: "CPLLogos/coyotes.png",
-                    teamColor: "#FF69B4",
-                    roster: "Driftz, Arctix, BluePhoenix",
-                    mvpName: "Driftz",
-                    mvpStats: [{label: "Score", value: "3047"}, {label: "Goals", value: "11"}, {label: "Assists", value: "4"}, {label: "Saves", value: "9"}]
+                    teamName: "Spokane Supernova",
+                    teamLogo: "CPLLogos/supernova.png",
+                    teamColor: "#6A0DAD",
+                    roster: "BamBam, Cxrsed, Moon",
+                    mvpName: "Cxrsed",
+                    mvpStats: [
+                        {label: "Score", value: "2101"},
+                        {label: "Goals", value: "4"},
+                        {label: "Assists", value: "4"},
+                        {label: "Saves", value: "11"}
+                    ]
                 }
             }, 
             { 
                 id: "CAS", name: "CAS", color: "#FF3333", logoFolder: "CASLogos", logoFile: "CAS.png",
                 champions: {
-                    teamName: "Epworth Elephants",
-                    teamLogo: "CASLogos/elephants.png",
-                    teamColor: "#E0E0E0",
-                    roster: "Calel, Chrome Moisty, ThatOneGuy, Jerome",
-                    mvpName: "Chrome Moisty",
-                    mvpStats: [{label: "Score", value: "2380"}, {label: "Goals", value: "8"}, {label: "Assists", value: "7"}, {label: "Saves", value: "4"}]
+                    teamName: "Aberdeen Astronauts",
+                    teamLogo: "CASLogos/astronauts.png",
+                    teamColor: "#6A0DAD",
+                    roster: "Dr Scrawny, Exile, ThatOneGuy",
+                    mvpName: "ThatOneGuy",
+                    mvpStats: [
+                        {label: "Score", value: "3175"},
+                        {label: "Goals", value: "9"},
+                        {label: "Assists", value: "5"},
+                        {label: "Saves", value: "14"}
+                    ]
                 }
             }, 
             { 
                 id: "CNL", name: "CNL", color: "#3366FF", logoFolder: "CNLLogos", logoFile: "CNL.png",
                 champions: {
-                    teamName: "Bedford Ballistics",
-                    teamLogo: "CNLLogos/ballistics.png",
-                    teamColor: "#FF8C00",
-                    roster: "Deplooped, Haakonn, Skelly, Swilly",
-                    mvpName: "Deplooped",
-                    mvpStats: [{label: "Score", value: "2296"}, {label: "Goals", value: "5"}, {label: "Assists", value: "4"}, {label: "Saves", value: "7"}]
+                    teamName: "Anaco Anacondas",
+                    teamLogo: "CNLLogos/anacondas.png",
+                    teamColor: "#DAA520",
+                    roster: "Nava, Rizada, Terbiee",
+                    mvpName: "Rizada",
+                    mvpStats: [
+                        {label: "Score", value: "2208"},
+                        {label: "Goals", value: "6"},
+                        {label: "Assists", value: "4"},
+                        {label: "Saves", value: "3"}
+                    ]
                 }
             }  
         ];
 
-        // NEW REQUESTED ORDER
         const standardAwards = [
             "Sharpshooter", 
             "Most Improved", 
@@ -355,226 +374,218 @@
             "MVP"
         ];
 
-        // --- 2. COMPLETE LEAGUE DATA WITH RAW HISTORIC ARRAYS ---
+        // --- 2. COMPLETE SEASON 6 LEAGUE DATA ---
         
         // CCS Tier
         const ccsFinalists = {
-            "Manager of the Year": [
-                { player: "Nate", teamColor: "#228B22", teamLogo: "CCSLogos/flyers.png", isWinner: true, stats: [{label: "Record", value: "29-19"}, {label: "Playoff Orgs", value: "3 of 4"}] },
-                { player: "Trout", teamColor: "#D2B48C", teamLogo: "CCSLogos/moose.png" },
-                { player: "Sports", teamColor: "#0055A4", teamLogo: "CCSLogos/shockwave.png" }
+            "Owner of the Year": [
+                { player: "Ren", teamColor: "#DAA520", teamLogo: "CCSLogos/vipers.png", isWinner: true, stats: [{label: "Record", value: "33-14"}, {label: "Playoff Teams", value: "4 of 4"}] },
+                { player: "JD", teamColor: "#6A0DAD", teamLogo: "CCSLogos/stars.png" },
+                { player: "Trout/Precons", teamColor: "#D2B48C", teamLogo: "CCSLogos/moose.png" }
             ],
             "Sharpshooter": [
-                { player: "Cye", teamColor: "#1a1a1a", teamLogo: "CCSLogos/ninjas.png" },
-                { player: "Wrld", teamColor: "#008080", teamLogo: "CCSLogos/anglers.png", isWinner: true, stats: [{label: "Shots", value: "188"}, {label: "Shots/Game", value: "3.8"}, {label: "Shot %", value: "33%"}] },
-                { player: "Bennus", teamColor: "#D2B48C", teamLogo: "CCSLogos/moose.png" }
+                { player: "Jerid", teamColor: "#D2B48C", teamLogo: "CCSLogos/moose.png", isWinner: true, stats: [{label: "Shots", value: "183"}, {label: "Shots/Game", value: "3.7"}, {label: "Shot %", value: "34%"}] },
+                { player: "Dyloh", teamColor: "#E0E0E0", teamLogo: "CCSLogos/zebras.png" },
+                { player: "DainBramage", teamColor: "#E0E0E0", teamLogo: "CCSLogos/zebras.png" }
             ],
             "Most Improved": [
-                { player: "Cyan", teamColor: "#DAA520", teamLogo: "CCSLogos/vipers.png" },
-                { player: "Joey", teamColor: "#228B22", teamLogo: "CCSLogos/flyers.png", isWinner: true, stats: [{label: "S4 MVPR", value: "3.3"}, {label: "S5 MVPR", value: "4.3"}, {label: "S4 Avg", value: "348"}, {label: "S5 Avg", value: "402"}] },
-                { player: "Poptarts", teamColor: "#DAA520", teamLogo: "CCSLogos/vipers.png" }
+                { player: "Blezzy", teamColor: "#FF8C00", teamLogo: "CCSLogos/blasters.png" },
+                { player: "Dxge", teamColor: "#1a1a1a", teamLogo: "CCSLogos/ninjas.png", isWinner: true, stats: [{label: "S5 MVPR", value: "3.6"}, {label: "S6 MVPR", value: "4.4"}, {label: "S5 Avg", value: "359"}, {label: "S6 Avg", value: "435"}] },
+                { player: "Dyloh", teamColor: "#E0E0E0", teamLogo: "CCSLogos/zebras.png" }
             ],
             "4th Man of the Year": [
-                { player: "DarkGalaxiess", teamColor: "#8B4513", teamLogo: "CCSLogos/pirates.png", isWinner: true, stats: [{label: "Record", value: "2-1"}, {label: "MVPR", value: "3.8"}, {label: "Goals", value: "6"}, {label: "Assists", value: "7"}, {label: "Saves", value: "22"}] },
-                { player: "Laxxin", teamColor: "#6A0DAD", teamLogo: "CCSLogos/stars.png" },
-                { player: "Glo", teamColor: "#E0E0E0", teamLogo: "CCSLogos/zebras.png" }
+                { player: "Panda", teamColor: "#DAA520", teamLogo: "CCSLogos/vipers.png", isWinner: true, stats: [{label: "Record", value: "0-1"}, {label: "MVPR", value: "3.7"}, {label: "Goals", value: "8"}, {label: "Assists", value: "2"}, {label: "Saves", value: "5"}] },
+                { player: "Arctix", teamColor: "#FF69B4", teamLogo: "CCSLogos/howlers.png" },
+                { player: "HogdoBogdo", teamColor: "#CC0000", teamLogo: "CCSLogos/samurai.png" }
             ],
             "Rookie of the Year": [
-                { player: "Nautikl", teamColor: "#008080", teamLogo: "CCSLogos/anglers.png" },
-                { player: "Cye", teamColor: "#1a1a1a", teamLogo: "CCSLogos/ninjas.png", isWinner: true, stats: [{label: "MVPR", value: "4.2"}, {label: "Avg Score", value: "436"}, {label: "GPG", value: "1.2"}, {label: "APG", value: "0.7"}, {label: "SPG", value: "1.2"}] },
-                { player: "Wrld", teamColor: "#008080", teamLogo: "CCSLogos/anglers.png" }
+                { player: "Jerid", teamColor: "#D2B48C", teamLogo: "CCSLogos/moose.png" },
+                { player: "Woerq", teamColor: "#DAA520", teamLogo: "CCSLogos/vipers.png", isWinner: true, stats: [{label: "MVPR", value: "3.9"}, {label: "Avg Score", value: "390"}, {label: "GPG", value: "0.5"}, {label: "APG", value: "0.7"}, {label: "SaPG", value: "1.8"}] },
+                { player: "Riyadh", teamColor: "#FF69B4", teamLogo: "CCSLogos/howlers.png" }
             ],
             "Golden Clam": [
-                { player: "Kizvy", teamColor: "#228B22", teamLogo: "CCSLogos/flyers.png", isWinner: true, stats: [{label: "Saves", value: "88"}, {label: "Saves/Game", value: "1.8"}, {label: "Series High", value: "13"}] },
-                { player: "DainBramage", teamColor: "#E0E0E0", teamLogo: "CCSLogos/zebras.png" },
-                { player: "Mini", teamColor: "#FF69B4", teamLogo: "CCSLogos/howlers.png" }
+                { player: "Dxge", teamColor: "#1a1a1a", teamLogo: "CCSLogos/ninjas.png", isWinner: true, stats: [{label: "Saves", value: "109"}, {label: "Saves/Game", value: "2.1"}, {label: "Season High", value: "18"}] },
+                { player: "Oofy", teamColor: "#228B22", teamLogo: "CCSLogos/flyers.png" },
+                { player: "Jerid", teamColor: "#D2B48C", teamLogo: "CCSLogos/moose.png" }
             ],
             "Best Playmaker": [
-                { player: "Grizz", teamColor: "#008080", teamLogo: "CCSLogos/anglers.png", isWinner: true, stats: [{label: "Assists", value: "47"}, {label: "Assists/Game", value: "0.9"}, {label: "Series High", value: "7"}] },
-                { player: "Nautikl", teamColor: "#008080", teamLogo: "CCSLogos/anglers.png" },
-                { player: "Joey", teamColor: "#228B22", teamLogo: "CCSLogos/flyers.png" }
+                { player: "Guardog", teamColor: "#6A0DAD", teamLogo: "CCSLogos/stars.png" },
+                { player: "DainBramage", teamColor: "#E0E0E0", teamLogo: "CCSLogos/zebras.png", isWinner: true, stats: [{label: "Assists", value: "37"}, {label: "Assists/Game", value: "0.8"}, {label: "Season High", value: "10"}] },
+                { player: "Nitryx", teamColor: "#FF69B4", teamLogo: "CCSLogos/howlers.png" }
             ],
             "Best Scorer": [
-                { player: "Wrld", teamColor: "#008080", teamLogo: "CCSLogos/anglers.png", isWinner: true, stats: [{label: "Goals", value: "62"}, {label: "Goals/Game", value: "1.2"}, {label: "Series High", value: "10"}] },
-                { player: "Cyan", teamColor: "#DAA520", teamLogo: "CCSLogos/vipers.png" },
-                { player: "Cye", teamColor: "#1a1a1a", teamLogo: "CCSLogos/ninjas.png" }
+                { player: "Jerid", teamColor: "#D2B48C", teamLogo: "CCSLogos/moose.png", isWinner: true, stats: [{label: "Goals", value: "63"}, {label: "Goals/Game", value: "1.3"}, {label: "Season High", value: "10"}] },
+                { player: "Dyloh", teamColor: "#E0E0E0", teamLogo: "CCSLogos/zebras.png" },
+                { player: "DainBramage", teamColor: "#E0E0E0", teamLogo: "CCSLogos/zebras.png" }
             ],
             "Second Team": [
-                { player: "Wrld", teamColor: "#008080", teamLogo: "CCSLogos/anglers.png", isWinner: true },
-                { player: "Joey", teamColor: "#228B22", teamLogo: "CCSLogos/flyers.png", isWinner: true },
-                { player: "Cyan", teamColor: "#DAA520", teamLogo: "CCSLogos/vipers.png", isWinner: true }
+                { player: "DainBramage", teamColor: "#E0E0E0", teamLogo: "CCSLogos/zebras.png", isWinner: true },
+                { player: "Eli", teamColor: "#8B4513", teamLogo: "CCSLogos/pirates.png", isWinner: true },
+                { player: "Ryan", teamColor: "#FF69B4", teamLogo: "CCSLogos/howlers.png", isWinner: true }
             ],
             "First Team": [
-                { player: "Nautikl", teamColor: "#008080", teamLogo: "CCSLogos/anglers.png", isWinner: true },
-                { player: "Cye", teamColor: "#1a1a1a", teamLogo: "CCSLogos/ninjas.png", isWinner: true },
-                { player: "Kizvy", teamColor: "#228B22", teamLogo: "CCSLogos/flyers.png", isWinner: true }
+                { player: "Jerid", teamColor: "#D2B48C", teamLogo: "CCSLogos/moose.png", isWinner: true },
+                { player: "Dyloh", teamColor: "#E0E0E0", teamLogo: "CCSLogos/zebras.png", isWinner: true },
+                { player: "Dxge", teamColor: "#1a1a1a", teamLogo: "CCSLogos/ninjas.png", isWinner: true }
             ],
             "MVP": [
-                { player: "Nautikl", teamColor: "#008080", teamLogo: "CCSLogos/anglers.png", isWinner: true, stats: [{label: "MVPR", value: "4.5"}, {label: "Avg Score", value: "427"}, {label: "GPG", value: "1.0"}, {label: "APG", value: "0.9"}, {label: "SPG", value: "1.6"}] },
-                { player: "Cye", teamColor: "#1a1a1a", teamLogo: "CCSLogos/ninjas.png" },
-                { player: "Kizvy", teamColor: "#228B22", teamLogo: "CCSLogos/flyers.png" }
+                { player: "Jerid", teamColor: "#D2B48C", teamLogo: "CCSLogos/moose.png", isWinner: true, stats: [{label: "MVPR", value: "5.3"}, {label: "Avg Score", value: "518"}, {label: "GPG", value: "1.3"}, {label: "APG", value: "0.7"}, {label: "SaPG", value: "2.1"}] },
+                { player: "Dyloh", teamColor: "#E0E0E0", teamLogo: "CCSLogos/zebras.png" },
+                { player: "Dxge", teamColor: "#1a1a1a", teamLogo: "CCSLogos/ninjas.png" }
             ]
         };
 
         // CPL Tier
         const cplFinalists = {
             "Sharpshooter": [
-                { player: "Kaza", teamColor: "#FF8C00", teamLogo: "CPLLogos/mortars.png" },
-                { player: "Driftz", teamColor: "#FF69B4", teamLogo: "CPLLogos/coyotes.png", isWinner: true, stats: [{label: "Shots", value: "175"}, {label: "Shots/Game", value: "3.7"}, {label: "Shot %", value: "35%"}] },
-                { player: "Glo", teamColor: "#E0E0E0", teamLogo: "CPLLogos/buffalo.png" }
+                { player: "Guccianii", teamColor: "#CC0000", teamLogo: "CPLLogos/warriors.png" },
+                { player: "Buddy", teamColor: "#D2B48C", teamLogo: "CPLLogos/groundhogs.png", isWinner: true, stats: [{label: "Shots", value: "179"}, {label: "Shots/Game", value: "3.4"}, {label: "Shot %", value: "40%"}] },
+                { player: "Landon", teamColor: "#E0E0E0", teamLogo: "CPLLogos/buffalo.png" }
             ],
             "Most Improved": [
-                { player: "Slykooper", teamColor: "#8B4513", teamLogo: "CPLLogos/marauders.png" },
-                { player: "Kaza", teamColor: "#FF8C00", teamLogo: "CPLLogos/mortars.png", isWinner: true, stats: [{label: "S4 MVPR", value: "4.5"}, {label: "S5 MVPR", value: "5.4"}, {label: "S4 Avg", value: "423"}, {label: "S5 Avg", value: "511"}] },
-                { player: "BluePhoenix", teamColor: "#FF69B4", teamLogo: "CPLLogos/coyotes.png" }
+                { player: "Loomeister", teamColor: "#6A0DAD", teamLogo: "CPLLogos/marauders.png" },
+                { player: "Laxxin", teamColor: "#228B22", teamLogo: "CPLLogos/lory.png", isWinner: true, stats: [{label: "S5 MVPR", value: "3.7"}, {label: "S6 MVPR", value: "4.4"}, {label: "S5 Avg", value: "366"}, {label: "S6 Avg", value: "411"}] },
+                { player: "Nick", teamColor: "#228B22", teamLogo: "CPLLogos/lory.png" }
             ],
             "4th Man of the Year": [
-                { player: "Aiden", teamColor: "#D2B48C", teamLogo: "CPLLogos/groundhogs.png" },
-                { player: "Dr Scrawny", teamColor: "#DAA520", teamLogo: "CPLLogos/cobras.png", isWinner: true, stats: [{label: "Record", value: "1-1"}, {label: "MVPR", value: "3.4"}, {label: "Goals", value: "7"}, {label: "Assists", value: "6"}, {label: "Saves", value: "15"}] },
-                { player: "Cxrsed", teamColor: "#CC0000", teamLogo: "CPLLogos/warriors.png" }
+                { player: "An7iix", teamColor: "#CC0000", teamLogo: "CPLLogos/warriors.png" },
+                { player: "Speacial", teamColor: "#FF8C00", teamLogo: "CPLLogos/mortars.png" },
+                { player: "BluePhoenix", teamColor: "#FF69B4", teamLogo: "CPLLogos/coyotes.png", isWinner: true, stats: [{label: "Record", value: "2-4"}, {label: "MVPR", value: "3.7"}, {label: "Goals", value: "18"}, {label: "Assists", value: "9"}, {label: "Saves", value: "32"}] }
             ],
             "Rookie of the Year": [
-                { player: "Nlyu", teamColor: "#0055A4", teamLogo: "CPLLogos/sonic boom.png" },
-                { player: "Rev", teamColor: "#0055A4", teamLogo: "CPLLogos/sonic boom.png", isWinner: true, stats: [{label: "MVPR", value: "3.9"}, {label: "Avg Score", value: "385"}, {label: "GPG", value: "0.9"}, {label: "APG", value: "0.5"}, {label: "SPG", value: "1.6"}] },
-                { player: "Arctix", teamColor: "#FF69B4", teamLogo: "CPLLogos/coyotes.png" }
+                { player: "Sanzo", teamColor: "#E0E0E0", teamLogo: "CPLLogos/buffalo.png" },
+                { player: "Moon", teamColor: "#6A0DAD", teamLogo: "CPLLogos/supernova.png", isWinner: true, stats: [{label: "MVPR", value: "4.6"}, {label: "Avg Score", value: "398"}, {label: "GPG", value: "1.1"}, {label: "APG", value: "0.9"}, {label: "SaPG", value: "1.5"}] },
+                { player: "Buddy", teamColor: "#D2B48C", teamLogo: "CPLLogos/groundhogs.png" }
             ],
             "Golden Clam": [
-                { player: "Slykooper", teamColor: "#8B4513", teamLogo: "CPLLogos/marauders.png" },
-                { player: "DarkGalaxiess", teamColor: "#8B4513", teamLogo: "CPLLogos/marauders.png" },
-                { player: "Kaza", teamColor: "#FF8C00", teamLogo: "CPLLogos/mortars.png", isWinner: true, stats: [{label: "Saves", value: "90"}, {label: "Saves/Game", value: "2.3"}, {label: "Series High", value: "18"}] }
+                { player: "Slykooper", teamColor: "#8B4513", teamLogo: "CPLLogos/marauders.png", isWinner: true, stats: [{label: "Saves", value: "102"}, {label: "Saves/Game", value: "2.2"}, {label: "Season High", value: "13"}] },
+                { player: "BamBam", teamColor: "#6A0DAD", teamLogo: "CPLLogos/supernova.png" },
+                { player: "Decaf", teamColor: "#D2B48C", teamLogo: "CPLLogos/groundhogs.png" }
             ],
             "Best Playmaker": [
-                { player: "Kaza", teamColor: "#FF8C00", teamLogo: "CPLLogos/mortars.png" },
-                { player: "Glo", teamColor: "#E0E0E0", teamLogo: "CPLLogos/buffalo.png", isWinner: true, stats: [{label: "Assists", value: "35"}, {label: "Assists/Game", value: "0.7"}, {label: "Series High", value: "7"}] },
-                { player: "Slayer", teamColor: "#E0E0E0", teamLogo: "CPLLogos/buffalo.png" }
+                { player: "Panda", teamColor: "#DAA520", teamLogo: "CPLLogos/cobras.png", isWinner: true, stats: [{label: "Assists", value: "45"}, {label: "Assists/Game", value: "0.9"}, {label: "Season High", value: "6"}] },
+                { player: "Sanzo", teamColor: "#E0E0E0", teamLogo: "CPLLogos/buffalo.png" },
+                { player: "Moon", teamColor: "#6A0DAD", teamLogo: "CPLLogos/supernova.png" }
             ],
             "Best Scorer": [
-                { player: "Kaza", teamColor: "#FF8C00", teamLogo: "CPLLogos/mortars.png" },
-                { player: "Driftz", teamColor: "#FF69B4", teamLogo: "CPLLogos/coyotes.png", isWinner: true, stats: [{label: "Goals", value: "61"}, {label: "Goals/Game", value: "1.3"}, {label: "Series High", value: "11"}] },
-                { player: "Glo", teamColor: "#E0E0E0", teamLogo: "CPLLogos/buffalo.png" }
+                { player: "Buddy", teamColor: "#D2B48C", teamLogo: "CPLLogos/groundhogs.png", isWinner: true, stats: [{label: "Goals", value: "72"}, {label: "Goals/Game", value: "1.4"}, {label: "Season High", value: "9"}] },
+                { player: "Sanzo", teamColor: "#E0E0E0", teamLogo: "CPLLogos/buffalo.png" },
+                { player: "Guccianii", teamColor: "#CC0000", teamLogo: "CPLLogos/warriors.png" }
             ],
             "Second Team": [
-                { player: "Glo", teamColor: "#E0E0E0", teamLogo: "CPLLogos/buffalo.png", isWinner: true },
-                { player: "Slykooper", teamColor: "#8B4513", teamLogo: "CPLLogos/marauders.png", isWinner: true },
-                { player: "Guccianii", teamColor: "#FF8C00", teamLogo: "CPLLogos/mortars.png", isWinner: true }
+                { player: "Cxrsed", teamColor: "#6A0DAD", teamLogo: "CPLLogos/supernova.png", isWinner: true },
+                { player: "Moon", teamColor: "#6A0DAD", teamLogo: "CPLLogos/supernova.png", isWinner: true },
+                { player: "Meepomic", teamColor: "#228B22", teamLogo: "CPLLogos/lory.png", isWinner: true }
             ],
             "First Team": [
-                { player: "Kaza", teamColor: "#FF8C00", teamLogo: "CPLLogos/mortars.png", isWinner: true },
-                { player: "Driftz", teamColor: "#FF69B4", teamLogo: "CPLLogos/coyotes.png", isWinner: true },
-                { player: "DarkGalaxiess", teamColor: "#8B4513", teamLogo: "CPLLogos/marauders.png", isWinner: true }
+                { player: "Sanzo", teamColor: "#E0E0E0", teamLogo: "CPLLogos/buffalo.png", isWinner: true },
+                { player: "BamBam", teamColor: "#6A0DAD", teamLogo: "CPLLogos/supernova.png", isWinner: true },
+                { player: "Slykooper", teamColor: "#8B4513", teamLogo: "CPLLogos/marauders.png", isWinner: true }
             ],
             "MVP": [
-                { player: "Driftz", teamColor: "#FF69B4", teamLogo: "CPLLogos/coyotes.png" },
-                { player: "Kaza", teamColor: "#FF8C00", teamLogo: "CPLLogos/mortars.png", isWinner: true, stats: [{label: "MVPR", value: "5.4"}, {label: "Avg Score", value: "511"}, {label: "GPG", value: "1.3"}, {label: "APG", value: "0.7"}, {label: "SPG", value: "2.3"}] },
-                { player: "DarkGalaxiess", teamColor: "#8B4513", teamLogo: "CPLLogos/marauders.png" }
+                { player: "Sanzo", teamColor: "#E0E0E0", teamLogo: "CPLLogos/buffalo.png", isWinner: true, stats: [{label: "MVPR", value: "5.1"}, {label: "Avg Score", value: "487"}, {label: "GPG", value: "1.4"}, {label: "APG", value: "1.0"}, {label: "SaPG", value: "1.2"}] },
+                { player: "BamBam", teamColor: "#6A0DAD", teamLogo: "CPLLogos/supernova.png" },
+                { player: "Slykooper", teamColor: "#8B4513", teamLogo: "CPLLogos/marauders.png" }
             ]
         };
 
         // CAS Tier
         const casFinalists = {
             "Sharpshooter": [
-                { player: "Violence", teamColor: "#228B22", teamLogo: "CASLogos/skyhawks.png" },
-                { player: "Dr Scrawny", teamColor: "#DAA520", teamLogo: "CASLogos/copperheads.png", isWinner: true, stats: [{label: "Shots", value: "131"}, {label: "Shots/Game", value: "3.1"}, {label: "Shot %", value: "37%"}] },
-                { player: "JugPanda", teamColor: "#FF8C00", teamLogo: "CASLogos/cannons.png" }
+                { player: "BluePhoenix", teamColor: "#FF69B4", teamLogo: "CASLogos/wolfpack.png", isWinner: true, stats: [{label: "Shots", value: "176"}, {label: "Shots/Game", value: "3.8"}, {label: "Shot %", value: "37%"}] },
+                { player: "Ren", teamColor: "#DAA520", teamLogo: "CASLogos/copperheads.png" },
+                { player: "Subi", teamColor: "#D2B48C", teamLogo: "CASLogos/black bears.png" }
             ],
             "Most Improved": [
-                { player: "Meepomic", teamColor: "#228B22", teamLogo: "CASLogos/skyhawks.png" },
-                { player: "JugPanda", teamColor: "#FF8C00", teamLogo: "CASLogos/cannons.png", isWinner: true, stats: [{label: "S4 MVPR", value: "3.5"}, {label: "S5 MVPR", value: "4.4"}, {label: "S4 Avg", value: "334"}, {label: "S5 Avg", value: "448"}] },
-                { player: "Violence", teamColor: "#228B22", teamLogo: "CASLogos/skyhawks.png" }
+                { player: "Speacial", teamColor: "#FF8C00", teamLogo: "CASLogos/cannons.png", isWinner: true, stats: [{label: "S5 MVPR", value: "3.3"}, {label: "S6 MVPR", value: "3.5"}, {label: "S5 Avg", value: "324"}, {label: "S6 Avg", value: "319"}] },
+                { player: "Sports", teamColor: "#0055A4", teamLogo: "CASLogos/surge.png" },
+                { player: "Haakonn", teamColor: "#008080", teamLogo: "CASLogos/behemoths.png" }
             ],
             "4th Man of the Year": [
-                { player: "Chrome Moisty", teamColor: "#E0E0E0", teamLogo: "CASLogos/elephants.png" },
-                { player: "Seori", teamColor: "#8B4513", teamLogo: "CASLogos/conquerors.png", isWinner: true, stats: [{label: "Record", value: "2-4"}, {label: "MVPR", value: "4.0"}, {label: "Goals", value: "23"}, {label: "Assists", value: "11"}, {label: "Saves", value: "37"}] },
-                { player: "Trout", teamColor: "#D2B48C", teamLogo: "CASLogos/black bears.png" }
+                { player: "Rizada", teamColor: "#DAA520", teamLogo: "CASLogos/copperheads.png", isWinner: true, stats: [{label: "Record", value: "3-0"}, {label: "MVPR", value: "4.3"}, {label: "Goals", value: "14"}, {label: "Assists", value: "9"}, {label: "Saves", value: "19"}] },
+                { player: "Violence", teamColor: "#E0E0E0", teamLogo: "CASLogos/elephants.png" },
+                { player: "Quackz", teamColor: "#0055A4", teamLogo: "CASLogos/surge.png" }
             ],
             "Rookie of the Year": [
-                { player: "DsyrJames", teamColor: "#8B4513", teamLogo: "CASLogos/conquerors.png" },
-                { player: "Hate.", teamColor: "#FF8C00", teamLogo: "CASLogos/cannons.png", isWinner: true, stats: [{label: "MVPR", value: "4.5"}, {label: "Avg Score", value: "428"}, {label: "GPG", value: "0.9"}, {label: "APG", value: "0.6"}, {label: "SPG", value: "2.0"}] },
-                { player: "JT", teamColor: "#008080", teamLogo: "CASLogos/behemoths.png" }
+                { player: "Kr0ski", teamColor: "#1a1a1a", teamLogo: "CASLogos/prowlers.png", isWinner: true, stats: [{label: "MVPR", value: "4.7"}, {label: "Avg Score", value: "433"}, {label: "GPG", value: "1.2"}, {label: "APG", value: "0.6"}, {label: "SaPG", value: "1.8"}] },
+                { player: "Tryna", teamColor: "#0055A4", teamLogo: "CASLogos/surge.png" },
+                { player: "Mecto", teamColor: "#8B4513", teamLogo: "CASLogos/conquerors.png" }
             ],
             "Golden Clam": [
-                { player: "Hate.", teamColor: "#FF8C00", teamLogo: "CASLogos/cannons.png" },
-                { player: "JugPanda", teamColor: "#FF8C00", teamLogo: "CASLogos/cannons.png", isWinner: true, stats: [{label: "Saves", value: "106"}, {label: "Saves/Game", value: "2.0"}, {label: "Series High", value: "18"}] },
-                { player: "Meepomic", teamColor: "#228B22", teamLogo: "CASLogos/skyhawks.png" }
+                { player: "An7iix", teamColor: "#CC0000", teamLogo: "CASLogos/shaman.png", isWinner: true, stats: [{label: "Saves", value: "76"}, {label: "Saves/Game", value: "1.9"}, {label: "Season High", value: "15"}] },
+                { player: "Prospex", teamColor: "#8B4513", teamLogo: "CASLogos/conquerors.png" },
+                { player: "Freazee", teamColor: "#1a1a1a", teamLogo: "CASLogos/prowlers.png" }
             ],
             "Best Playmaker": [
-                { player: "DsyrJames", teamColor: "#8B4513", teamLogo: "CASLogos/conquerors.png" },
-                { player: "Meepomic", teamColor: "#228B22", teamLogo: "CASLogos/skyhawks.png", isWinner: true, stats: [{label: "Assists", value: "43"}, {label: "Assists/Game", value: "0.8"}, {label: "Series High", value: "7"}] },
-                { player: "Marchosias", teamColor: "#FF69B4", teamLogo: "CASLogos/wolfpack.png" }
+                { player: "Speacial", teamColor: "#FF8C00", teamLogo: "CASLogos/cannons.png", isWinner: true, stats: [{label: "Assists", value: "38"}, {label: "Assists/Game", value: "0.8"}, {label: "Season High", value: "6"}] },
+                { player: "Ren", teamColor: "#DAA520", teamLogo: "CASLogos/copperheads.png" },
+                { player: "Sports", teamColor: "#0055A4", teamLogo: "CASLogos/surge.png" }
             ],
             "Best Scorer": [
-                { player: "Violence", teamColor: "#228B22", teamLogo: "CASLogos/skyhawks.png" },
-                { player: "Dr Scrawny", teamColor: "#DAA520", teamLogo: "CASLogos/copperheads.png", isWinner: true, stats: [{label: "Goals", value: "49"}, {label: "Goals/Game", value: "1.2"}, {label: "Series High", value: "8"}] },
-                { player: "Marchosias", teamColor: "#FF69B4", teamLogo: "CASLogos/wolfpack.png" }
+                { player: "BluePhoenix", teamColor: "#FF69B4", teamLogo: "CASLogos/wolfpack.png", isWinner: true, stats: [{label: "Goals", value: "65"}, {label: "Goals/Game", value: "1.4"}, {label: "Season High", value: "9"}] },
+                { player: "Ren", teamColor: "#DAA520", teamLogo: "CASLogos/copperheads.png" },
+                { player: "Slayer2k", teamColor: "#DAA520", teamLogo: "CASLogos/copperheads.png" }
             ],
             "Second Team": [
-                { player: "Hate.", teamColor: "#FF8C00", teamLogo: "CASLogos/cannons.png", isWinner: true },
-                { player: "Marchosias", teamColor: "#FF69B4", teamLogo: "CASLogos/wolfpack.png", isWinner: true },
-                { player: "Violence", teamColor: "#228B22", teamLogo: "CASLogos/skyhawks.png", isWinner: true }
+                { player: "Slayer2k", teamColor: "#DAA520", teamLogo: "CASLogos/copperheads.png", isWinner: true },
+                { player: "Mecto", teamColor: "#8B4513", teamLogo: "CASLogos/conquerors.png", isWinner: true },
+                { player: "Gray", teamColor: "#FF69B4", teamLogo: "CASLogos/wolfpack.png", isWinner: true }
             ],
             "First Team": [
-                { player: "Dr Scrawny", teamColor: "#DAA520", teamLogo: "CASLogos/copperheads.png", isWinner: true },
-                { player: "JugPanda", teamColor: "#FF8C00", teamLogo: "CASLogos/cannons.png", isWinner: true },
-                { player: "Meepomic", teamColor: "#228B22", teamLogo: "CASLogos/skyhawks.png", isWinner: true }
+                { player: "BluePhoenix", teamColor: "#FF69B4", teamLogo: "CASLogos/wolfpack.png", isWinner: true },
+                { player: "An7iix", teamColor: "#CC0000", teamLogo: "CASLogos/shaman.png", isWinner: true },
+                { player: "Ren", teamColor: "#DAA520", teamLogo: "CASLogos/copperheads.png", isWinner: true }
             ],
             "MVP": [
-                { player: "JugPanda", teamColor: "#FF8C00", teamLogo: "CASLogos/cannons.png" },
-                { player: "Dr Scrawny", teamColor: "#DAA520", teamLogo: "CASLogos/copperheads.png", isWinner: true, stats: [{label: "MVPR", value: "4.5"}, {label: "Avg Score", value: "436"}, {label: "GPG", value: "1.2"}, {label: "APG", value: "0.6"}, {label: "SPG", value: "1.7"}] },
-                { player: "Meepomic", teamColor: "#228B22", teamLogo: "CASLogos/skyhawks.png" }
+                { player: "BluePhoenix", teamColor: "#FF69B4", teamLogo: "CASLogos/wolfpack.png", isWinner: true, stats: [{label: "MVPR", value: "4.6"}, {label: "Avg Score", value: "450"}, {label: "GPG", value: "1.4"}, {label: "APG", value: "0.7"}, {label: "SaPG", value: "1.3"}] },
+                { player: "An7iix", teamColor: "#CC0000", teamLogo: "CASLogos/shaman.png" },
+                { player: "Ren", teamColor: "#DAA520", teamLogo: "CASLogos/copperheads.png" }
             ]
         };
 
         // CNL Tier
         const cnlFinalists = {
             "Sharpshooter": [
-                { player: "Deplooped", teamColor: "#FF8C00", teamLogo: "CNLLogos/ballistics.png" },
-                { player: "Botco", teamColor: "#FF69B4", teamLogo: "CNLLogos/timberwolves.png", isWinner: true, stats: [{label: "Shots", value: "154"}, {label: "Shots/Game", value: "3.9"}, {label: "Shot %", value: "37%"}] },
-                { player: "Terbiee", teamColor: "#228B22", teamLogo: "CNLLogos/redwings.png" }
+                { player: "Nava", teamColor: "#DAA520", teamLogo: "CNLLogos/anacondas.png" },
+                { player: "Ransome", teamColor: "#6A0DAD", teamLogo: "CNLLogos/rovers.png" },
+                { player: "Yovanny", teamColor: "#0055A4", teamLogo: "CNLLogos/sound.png", isWinner: true, stats: [{label: "Shots", value: "135"}, {label: "Shots/Game", value: "3.4"}, {label: "Shot %", value: "41%"}] }
             ],
             "Most Improved": [
-                { player: "Chrome Moisty", teamColor: "#E0E0E0", teamLogo: "CNLLogos/rhinos.png" },
-                { player: "Deplooped", teamColor: "#FF8C00", teamLogo: "CNLLogos/ballistics.png", isWinner: true, stats: [{label: "S4 MVPR", value: "4.3"}, {label: "S5 MVPR", value: "5.3"}, {label: "S4 Avg", value: "394"}, {label: "S5 Avg", value: "504"}] },
-                { player: "Eyes", teamColor: "#0055A4", teamLogo: "CNLLogos/sound.png" }
+                { player: "Mup", teamColor: "#0055A4", teamLogo: "CNLLogos/sound.png" },
+                { player: "HouseHoldNugg", teamColor: "#E0E0E0", teamLogo: "CNLLogos/rhinos.png" },
+                { player: "Killer", teamColor: "#228B22", teamLogo: "CNLLogos/redwings.png", isWinner: true, stats: [{label: "S5 MVPR", value: "2.7"}, {label: "S6 MVPR", value: "3.7"}, {label: "S5 Avg", value: "269"}, {label: "S6 Avg", value: "371"}] }
             ],
             "4th Man of the Year": [
-                { player: "Spiral", teamColor: "#CC0000", teamLogo: "CNLLogos/bushido.png" },
-                { player: "Paz", teamColor: "#8B4513", teamLogo: "CNLLogos/shipwreck.png", isWinner: true, stats: [{label: "Record", value: "3-1"}, {label: "MVPR", value: "3.6"}, {label: "Goals", value: "6"}, {label: "Assists", value: "3"}, {label: "Saves", value: "12"}] },
-                { player: "Hamm", teamColor: "#1a1a1a", teamLogo: "CNLLogos/thieves.png" }
+                { player: "VRL", teamColor: "#FF69B4", teamLogo: "CNLLogos/timberwolves.png" },
+                { player: "bEn", teamColor: "#FF8C00", teamLogo: "CNLLogos/ballistics.png", isWinner: true, stats: [{label: "Record", value: "3-4"}, {label: "MVPR", value: "3.5"}, {label: "Goals", value: "25"}, {label: "Assists", value: "18"}, {label: "Saves", value: "23"}] },
+                { player: "Spiral", teamColor: "#FF8C00", teamLogo: "CNLLogos/ballistics.png" }
             ],
             "Rookie of the Year": [
-                { player: "Jurchao", teamColor: "#1a1a1a", teamLogo: "CNLLogos/thieves.png" },
-                { player: "Botco", teamColor: "#FF69B4", teamLogo: "CNLLogos/timberwolves.png", isWinner: true, stats: [{label: "MVPR", value: "4.7"}, {label: "Avg Score", value: "466"}, {label: "GPG", value: "1.4"}, {label: "APG", value: "0.7"}, {label: "SPG", value: "1.3"}] },
-                { player: "Nirosat", teamColor: "#008080", teamLogo: "CNLLogos/leviathans.png" }
+                { player: "Yovanny", teamColor: "#0055A4", teamLogo: "CNLLogos/sound.png", isWinner: true, stats: [{label: "MVPR", value: "4.7"}, {label: "Avg Score", value: "465"}, {label: "GPG", value: "1.4"}, {label: "APG", value: "0.6"}, {label: "SaPG", value: "1.6"}] },
+                { player: "Quackz", teamColor: "#0055A4", teamLogo: "CNLLogos/sound.png" },
+                { player: "2700 Lawrence", teamColor: "#E0E0E0", teamLogo: "CNLLogos/rhinos.png" }
             ],
             "Golden Clam": [
-                { player: "Kazegurui", teamColor: "#CC0000", teamLogo: "CNLLogos/bushido.png" },
-                { player: "Deplooped", teamColor: "#FF8C00", teamLogo: "CNLLogos/ballistics.png", isWinner: true, stats: [{label: "Saves", value: "77"}, {label: "Saves/Game", value: "1.9"}, {label: "Series High", value: "13"}] },
-                { player: "Nirosat", teamColor: "#008080", teamLogo: "CNLLogos/leviathans.png" }
+                { player: "Ransome", teamColor: "#6A0DAD", teamLogo: "CNLLogos/rovers.png" },
+                { player: "TazzyMike", teamColor: "#FF8C00", teamLogo: "CNLLogos/ballistics.png", isWinner: true, stats: [{label: "Saves", value: "77"}, {label: "Saves/Game", value: "1.7"}, {label: "Season High", value: "11"}] },
+                { player: "FireNinja", teamColor: "#6A0DAD", teamLogo: "CNLLogos/rovers.png" }
             ],
             "Best Playmaker": [
-                { player: "Fast Layne", teamColor: "#DAA520", teamLogo: "CNLLogos/anacondas.png" },
-                { player: "Deplooped", teamColor: "#FF8C00", teamLogo: "CNLLogos/ballistics.png", isWinner: true, stats: [{label: "Assists", value: "33"}, {label: "Assists/Game", value: "0.8"}, {label: "Series High", value: "7"}] },
-                { player: "Eyes", teamColor: "#0055A4", teamLogo: "CNLLogos/sound.png" }
+                { player: "Rizada", teamColor: "#DAA520", teamLogo: "CNLLogos/anacondas.png", isWinner: true, stats: [{label: "Assists", value: "37"}, {label: "Assists/Game", value: "1.2"}, {label: "Season High", value: "7"}] },
+                { player: "FireNinja", teamColor: "#6A0DAD", teamLogo: "CNLLogos/rovers.png" },
+                { player: "Striker", teamColor: "#228B22", teamLogo: "CNLLogos/redwings.png" }
             ],
             "Best Scorer": [
-                { player: "Deplooped", teamColor: "#FF8C00", teamLogo: "CNLLogos/ballistics.png" },
-                { player: "Botco", teamColor: "#FF69B4", teamLogo: "CNLLogos/timberwolves.png", isWinner: true, stats: [{label: "Goals", value: "57"}, {label: "Goals/Game", value: "1.4"}, {label: "Series High", value: "8"}] },
-                { player: "Haakonn", teamColor: "#FF8C00", teamLogo: "CNLLogos/ballistics.png" }
+                { player: "Yovanny", teamColor: "#0055A4", teamLogo: "CNLLogos/sound.png", isWinner: true, stats: [{label: "Goals", value: "56"}, {label: "Goals/Game", value: "1.4"}, {label: "Season High", value: "10"}] },
+                { player: "Ransome", teamColor: "#6A0DAD", teamLogo: "CNLLogos/rovers.png" },
+                { player: "Nava", teamColor: "#DAA520", teamLogo: "CNLLogos/anacondas.png" }
             ],
-            "Second Team": [
-                { player: "Haakonn", teamColor: "#FF8C00", teamLogo: "CNLLogos/ballistics.png", isWinner: true },
-                { player: "Terbiee", teamColor: "#228B22", teamLogo: "CNLLogos/redwings.png", isWinner: true },
-                { player: "Chrome", teamColor: "#E0E0E0", teamLogo: "CNLLogos/moisty rhinos.png", isWinner: true }
-            ],
-            "First Team": [
-                { player: "Deplooped", teamColor: "#FF8C00", teamLogo: "CNLLogos/ballistics.png", isWinner: true },
-                { player: "Botco", teamColor: "#FF69B4", teamLogo: "CNLLogos/timberwolves.png", isWinner: true },
-                { player: "Eyes", teamColor: "#0055A4", teamLogo: "CNLLogos/sound.png", isWinner: true }
-            ],
+            "Second Team": [],
+            "First Team": [],
             "MVP": [
-                { player: "Botco", teamColor: "#FF69B4", teamLogo: "CNLLogos/timberwolves.png" },
-                { player: "Deplooped", teamColor: "#FF8C00", teamLogo: "CNLLogos/ballistics.png", isWinner: true, stats: [{label: "MVPR", value: "5.3"}, {label: "Avg Score", value: "503"}, {label: "GPG", value: "1.3"}, {label: "APG", value: "0.8"}, {label: "SPG", value: "1.9"}] },
-                { player: "Eyes", teamColor: "#0055A4", teamLogo: "CNLLogos/sound.png" }
+                { player: "Rizada", teamColor: "#DAA520", teamLogo: "CNLLogos/anacondas.png", isWinner: true, stats: [{label: "MVPR", value: "5.1"}, {label: "Avg Score", value: "481"}, {label: "GPG", value: "1.1"}, {label: "APG", value: "1.2"}, {label: "SaPG", value: "1.8"}] },
+                { player: "Ransome", teamColor: "#6A0DAD", teamLogo: "CNLLogos/rovers.png" },
+                { player: "Yovanny", teamColor: "#0055A4", teamLogo: "CNLLogos/sound.png" }
             ]
         };
 
@@ -599,7 +610,7 @@
             let leagueAwards = [...standardAwards];
             
             if (league.id === "CCS") {
-                leagueAwards.unshift("Manager of the Year");
+                leagueAwards.unshift("Owner of the Year");
             }
 
             const awardsData = leagueAwards.map(awardName => {
@@ -622,7 +633,7 @@
         slidesHTML += `
             <div class="slide active">
                 <h1>Clutch Competitor Series</h1>
-                <h2>Award Show</h2>
+                <h2>Season 6 Award Show</h2>
                 
                 <div class="title-logos-container">
                     <img src="CCSLogos/CCS.png" alt="CCS Logo" onerror="this.style.display='none';">
@@ -646,7 +657,6 @@
             `;
 
             // --- CHAMPIONSHIP SLIDE ---
-            // MOVED UP to appear immediately after the League Title Screen
             if (league.champions) {
                 const champs = league.champions;
                 const trophyName = `${league.id.toLowerCase()}trophy.png`;
